@@ -13,3 +13,20 @@ An `onlinecourse` app has already been provided in this repo upon which you will
 For your reference, we have prepared the ER diagram design for the new assesement feature.
 
 ![Onlinecourse ER Diagram](https://github.com/ibm-developer-skills-network/final-cloud-app-with-database/blob/master/static/media/course_images/onlinecourse_app_er.png)
+
+## Run locally
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open `/admin/` to create a course, lessons, questions, and choices. Mark every
+correct choice and assign a point value to each question. Open `/onlinecourse/`
+to register or sign in, enroll, and take the assessment. The result page shows
+the score and per-question feedback. A question earns its points when all and
+only its correct choices are selected. The passing score is 80%.
